@@ -1,0 +1,48 @@
+#include <iostream>
+#include <algorithm>
+#include <numeric>
+#include <tuple>
+#include <vector>
+ 
+using namespace std;
+ 
+vector<int> id, sz;
+ 
+int find(int p)
+{
+  return id[p] = (id[p] == p ? p : find(id[p]));
+}
+ 
+void uni(int p, int q)
+{
+  p = find(p), q = find(q);
+  if(p == q)
+    return;
+  if(sz[p] > sz[q]) swap(p, q);
+  id[p] = q;
+  sz[q] += sz[p];
+}
+ 
+int main()
+{
+  int n, m; cin >> n >> m;
+  id = vector<int> (n);
+  sz = vector<int> (n, 1);
+  iota(id.begin(), id.end(), 0);
+  while(m--){
+    int a, u, v;
+    cin >> a >> u >> v;
+    if(a == 0){
+      uni(u, v);
+    }
+    else{
+      if(find(u) == find(v)){
+        cout << "1\n";
+      }
+      else{
+        cout << "0\n";
+      }
+    }
+  }
+  exit(0);
+}
